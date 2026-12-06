@@ -9,7 +9,6 @@ const generateRandomAlphaNum = require("../../util/generateRandonAlphaNum");
 router.post("/", async (req, res) => {
   try {
     const validatedValue = await registerValidation(req.body);
-    // console.log("validatedValue", validatedValue);
     const user = await usersModel.findUserByEmail(validatedValue.email);
     if (user) {
       throw "email already exists";
@@ -41,7 +40,6 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({ msg: "registered, check your email to confirm" });
   } catch (err) {
-    // console.log(err);
     res.status(400).json({ err }); //.json(...) like send but convert the data to json
     // res.status(400).json({ err:err });
   }

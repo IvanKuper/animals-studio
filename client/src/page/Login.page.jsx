@@ -26,7 +26,6 @@ const LoginPage = () => {
     ev.preventDefault();
     try {
       const { data } = await axios.post("/login", userData);
-      //   console.log("data", data);
       localStorage.setItem("token", data.token);
       dispatch(authActions.login());
       history.push("/newanimal");
