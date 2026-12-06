@@ -7,8 +7,6 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const fs = require("fs");
 
-const indexRouter = require("./routes/index");
-const usersRouter = require("./routes/users");
 const apiRouter = require("./routes/api");
 
 const app = express();
@@ -36,14 +34,11 @@ app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-// app.use(express.static(path.join(__dirname, "public")));
 // the React build from `npm run build` (client/build); it is not kept in git
 const clientBuild = path.join(__dirname, "..", "client", "build");
 app.use(express.static(clientBuild));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// app.use("/", indexRouter);
-// app.use("/users", usersRouter);
 app.use("/api", apiRouter);
 
 app.use((err, req, res, next) => {
@@ -60,9 +55,5 @@ app.use((err, req, res, next) => {
 app.get("*", (req, res) => {
   res.sendFile(path.join(clientBuild, "index.html"));
 });
-
-// app.use("/api/register");
-// app.use("/api/login")
-// app.use("/api/asdfa")
 
 module.exports = app;
