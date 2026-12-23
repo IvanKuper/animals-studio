@@ -1,6 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
+// The pictures are on the API server, which in development is not the one that serves this page.
+const imageUrl = (img) =>
+  new URL("/" + img, new URL(axios.defaults.baseURL, window.location.href)).href;
+
 const AllAnimalsPage = () => {
   const [animals, setAnimals] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -29,7 +33,7 @@ const AllAnimalsPage = () => {
             <article className="animal-card" key={animalItem._id}>
               <div className="animal-card-media">
                 <img
-                  src={animalItem.img}
+                  src={imageUrl(animalItem.img)}
                   className="card-img-top"
                   alt={animalItem.name}
                   loading="lazy"

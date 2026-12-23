@@ -23,7 +23,7 @@ A small full-stack MERN app: register, confirm your email, log in, add animal pr
 
 ## Run locally
 
-Requirements: Node.js 18+ and MongoDB (for example `docker run -d -p 27017:27017 mongo:7`).
+Requirements: Node.js 20.19+ and MongoDB (for example `docker run -d -p 27017:27017 mongo:7`).
 
 1. Install dependencies:
 
