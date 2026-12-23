@@ -15,7 +15,7 @@ const HomePage = () => {
           <NavLink to="/allanimals" className="btn btn-primary btn-hero">
             Browse Animals
           </NavLink>
-          <NavLink to="/upload" className="btn btn-secondary btn-hero-outline">
+          <NavLink to="/newanimal" className="btn btn-secondary btn-hero-outline">
             Upload Animal
           </NavLink>
         </div>

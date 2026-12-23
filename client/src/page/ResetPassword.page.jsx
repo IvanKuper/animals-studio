@@ -44,7 +44,11 @@ const ResetPasswordPage = () => {
         return;
       }
     } catch (err) {
-      console.log(err);
+      // the server sends a string, or an error object for a bad link or a short password
+      const e = err.response?.data?.error;
+      toast.error(
+        String((typeof e === "string" ? e : e?.details?.[0]?.message) || "This reset link is invalid or expired, please ask for a new one")
+      );
     }
   };
   return (

@@ -15,7 +15,8 @@ const ForgetPasswordPage = () => {
     try {
       await axios.post("/forgetpassword", userData);
     } catch (err) {
-      console.log(err);
+      toast.error("Could not send the reset link, please try again");
+      return;
     }
     toast.info("Please check your email, to reset your password", {
       position: "top-right",

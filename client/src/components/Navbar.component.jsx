@@ -1,4 +1,6 @@
-import { NavLink, useHistory } from "react-router-dom";
+import { useEffect } from "react";
+import { NavLink, useHistory, useLocation } from "react-router-dom";
+import { Collapse } from "bootstrap/dist/js/bootstrap.bundle"; // the same copy index.js loads
 import { useDispatch, useSelector } from "react-redux";
 import { authActions } from "../store/auth";
 
@@ -6,6 +8,12 @@ const NavBarComponent = () => {
   const loggedIn = useSelector((state) => state.authSlice.loggedIn);
   const dispatch = useDispatch();
   const history = useHistory();
+  const { pathname } = useLocation();
+
+  // on a phone, close the menu after a page was chosen
+  useEffect(() => {
+    Collapse.getInstance("#navbarNav")?.hide();
+  }, [pathname]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
