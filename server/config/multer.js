@@ -16,6 +16,8 @@ const createMulter = (uploadTo, fileSize, fileFilterFunction) => {
     storage: multerConfig,
     limits: {
       fileSize,
+      // off by default: a[99999999] in a field name keeps the server busy for seconds
+      fieldArrayIndexLimit: 100,
     },
     fileFilter: fileFilterFunction,
   });
