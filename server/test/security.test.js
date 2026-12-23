@@ -83,6 +83,16 @@ test("SVG and fake images are rejected", async () => {
   assert.equal(fake.status, 415);
 });
 
+test("an upload that is cut off in the middle does not bring the server down", async () => {
+  const res = await fetch(`${base}/api/upload`, {
+    method: "POST",
+    headers: { "x-auth-token": token, "content-type": "multipart/form-data; boundary=B" },
+    body: '--B\r\nContent-Disposition: form-data; name="avatar"; filename="a.png"\r\nContent-Type: image/png\r\n\r\nabc',
+  });
+  assert.equal(res.status, 500);
+  assert.equal((await fetch(`${base}/api/animals`)).status, 200);
+});
+
 test("register does not return the hash or the secret key", async () => {
   users.findUserByEmail = async () => null;
   users.createUser = async () => ({ password: "HASH", secretKey: "KEY" });
