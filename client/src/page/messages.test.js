@@ -35,6 +35,16 @@ test("a bad reset link says so", async () => {
   await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/invalid or expired/)));
 });
 
+test.each([["no answer", new Error("Network Error")], ["too many tries", { response: { status: 429, data: "Too many requests" } }]])(
+  "%s does not blame the reset link",
+  async (_, err) => {
+    axios.post.mockRejectedValue(err);
+    reset();
+    submit();
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/try again later/)));
+  }
+);
+
 test("a new password that is too short says so", async () => {
   axios.post.mockRejectedValue({ response: { data: { error: { details: [{ message: "too short" }] } } } });
   reset();
